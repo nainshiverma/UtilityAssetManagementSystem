@@ -4,11 +4,11 @@
   <label>Asset ID</label>
   <div class="static-value-field">AS-{{ p.assetID | number:'2.0-0'  }}</div>
 
-  <label>New Asset Name</label>
-  <input type="text" [(ngModel)]="p.name" name="name" placeholder="Enter asset name" required>
+  <label> Asset Name</label>
+<input type="text" [(ngModel)]="p.name" name="name" readonly />
 
-  <label>New Asset Type</label>
-  <input type="text" [(ngModel)]="p.type" name="type" placeholder="Enter asset type (e.g., Transformer)" required>
+  <label>Asset Type</label>
+<input type="text" [(ngModel)]="p.type" name="type" readonly />
 
   <label>New Frequency</label>
   <select [(ngModel)]="p.frequency" name="frequency" required class="form-dropdown">

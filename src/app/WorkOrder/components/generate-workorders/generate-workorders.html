@@ -1,6 +1,5 @@
 
 <div class="overlay" (click)="closePopup()">
-  
   <div class="popup" (click)="keepPopupOpen($event)">
     
     <div class="popup-header">
@@ -11,10 +10,10 @@
     <div class="box-form-body">
       <p class="popup-text">Choose an asset</p>
       
-      <select [(ngModel)]="chosenAssetID" class="inline-dropdown-select">
-        <option [value]="null" disabled selected>-- Choose Available Asset ID --</option>
+      <select [(ngModel)]="chosenAssetID" (change)="onAssetSelect($event)" class="inline-dropdown-select">
+        <option [ngValue]="null" disabled selected>-- Choose Available Asset ID --</option>
         @for(asset of assets; track asset) {
-          <option [value]="asset">AS-{{ ('00' + asset).slice(-2) }}</option>
+          <option [ngValue]="asset">AS-{{ ('00' + asset).slice(-2) }}</option>
         }
       </select>
       
@@ -27,6 +26,10 @@
         </button>
       </div>
     </div>
-
   </div>
-</div>
+</div> 
+
+
+
+
+

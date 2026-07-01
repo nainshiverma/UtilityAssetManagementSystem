@@ -1,0 +1,25 @@
+.btn-cross {
+  background: none; 
+  border: none; 
+  cursor: pointer;
+  color: #6c757d; 
+  font-size: 1rem; 
+  font-weight: bold;
+  width: 18px; 
+  height: 18px; 
+  border-radius: 50%;
+  display: inline-flex; 
+  align-items: center; 
+  justify-content: center;
+  transition: all 0.15s ease-in-out; 
+  margin-left: 8px;
+}
+
+.btn-cross:hover { 
+  color: #dc3545; 
+  background-color: #f8d7da; 
+}
+
+.btn-cross:active { 
+  transform: scale(0.9); 
+}

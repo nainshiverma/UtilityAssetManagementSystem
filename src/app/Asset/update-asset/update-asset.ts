@@ -17,12 +17,12 @@ export class UpdateAsset implements OnInit {
   ngOnInit(){
     const paramID = this.route.snapshot.paramMap.get('assetID');
     this.currentAssetID = Number(paramID);
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    }); 
+    // const token = localStorage.getItem('token');
+    // const headers = new HttpHeaders({
+    //   'Authorization': `Bearer ${token}`
+    // }); 
     if(this.currentAssetID){
-      this.c.get<any>(`http://localhost:5084/api/Assets/${this.currentAssetID}`, { headers })
+      this.c.get<any>(`http://localhost:5084/api/Assets/${this.currentAssetID}`)
       .subscribe({
         next:(data)=>{
           this.u.assetName = data.name;
@@ -37,24 +37,24 @@ export class UpdateAsset implements OnInit {
    
   }
   updateAsset() {
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
+    // const token = localStorage.getItem('token');
+    // const headers = new HttpHeaders({
+    //   'Authorization': `Bearer ${token}`
+    // });
       const updatedAsset = {
          name: this.u.assetName,
-         type: this.u.assetType ,
+         type: this.u.assetType,
          installationDate: this.u.installationDate
         };
-    this.c.patch(`http://localhost:5084/api/Assets/${this.currentAssetID}`, updatedAsset, { headers })
+    this.c.patch(`http://localhost:5084/api/Assets/${this.currentAssetID}`, updatedAsset)
       .subscribe({
         next: (res) => {
-          this.router.navigate(['/asset-navigation/show-asset']);
+          alert("Updated Successfully");
+          this.router.navigate(['/admin-dashboard/show-asset']);
         },
         error: (err) => {
           alert("Asset Update Failed");
         }
       });
-    
 }
 }

@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { Task } from '../model/task';
+import { Maintenanceservice } from '../services/maintenanceservice';
 
 @Component({
   selector: 'app-get-tasks',
@@ -12,20 +12,22 @@ import { Task } from '../model/task';
 export class GetTasks implements OnInit {
   allTasks: Array<Task> = [];
 
-  constructor(private client: HttpClient, private cd:ChangeDetectorRef) {}
+  constructor(private maintenanceservice:Maintenanceservice,
+    
+  ) {}
 
   ngOnInit() {
-    // Verify if your route is /api/MaintenanceTasks/all or /api/Tasks/all based on your controller name
-    this.client.get<Array<any>>("http://localhost:5110/api/MaintenanceTasks/all")
+
+    this.maintenanceservice.getAllTasks()
       .subscribe({
         next: (response) => {
-          // Map the lowercase backend JSON to your PascalCase frontend model
+        
          this.allTasks = response.map(item => ({
-          taskID: item.taskID,                 // Changed key to lowercase
-          description: item.description,       // Changed key to lowercase
-          estimatedHours: item.estimatedHours  // Changed key to lowercase
+          taskID: item.taskID,                 
+          description: item.description,      
+          estimatedHours: item.estimatedHours  
         }));
-          this.cd.detectChanges()
+         
         },
         error: (err) => {
           console.error(err);

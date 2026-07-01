@@ -10,5 +10,5 @@ import { AddTechnician } from '../add-technician/add-technician';
   templateUrl: './main-tech.html'
 })
 export class MainTech {
-  showModal = false;   // ✅ controls popup
+  showModal = false; 
 }

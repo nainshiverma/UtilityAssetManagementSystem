@@ -1,0 +1,213 @@
+/* Container & Layout */
+.plan-container {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.title-text {
+  color: #6c757d;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* Error Alert Box */
+.alert-error {
+  background-color: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Main Layout Grid / Card Wrapper */
+.card-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 400px));
+  gap: 1.5rem;
+}
+
+/* Card Styling */
+.plan-card {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-title {
+  color: #0d6efd;
+  font-weight: bold;
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+}
+
+.plan-id {
+  color: #6c757d;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.card-text {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: #212529;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 0.25rem;
+  background-color: #6c757d;
+}
+
+.divider {
+  margin: 0.5rem 0;
+  border: 0;
+  border-top: 1px solid #dee2e6;
+}
+
+/* Tasks Section Styling */
+.tasks-section {
+  flex-grow: 1;
+  margin-top: 0.5rem;
+}
+
+.tasks-title {
+  color: #6c757d;
+  font-weight: bold;
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+}
+
+.no-tasks {
+  color: #6c757d;
+  font-size: 0.875rem;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Embedded Tasks List & Cards */
+.embedded-task-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.mini-task-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background-color: #fff;
+}
+
+.task-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-desc {
+  font-weight: bold;
+  color: #212529;
+}
+
+.task-hours {
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+/* Buttons and Action Area */
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #dee2e6;
+}
+
+.btn {
+  display: inline-block;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+  border: 1px solid transparent;
+  transition: all 0.15s ease-in-out;
+}
+
+.flex-fill {
+  flex: 1 1 auto;
+}
+
+.btn-secondary {
+  color: #fff;
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+  background-color: #5c636a;
+}
+
+.btn-outline-primary {
+  color: #0d6efd;
+  border-color: #0d6efd;
+  background-color: transparent;
+  flex: 1;
+}
+
+.btn-outline-primary:hover {
+  color: #fff;
+  background-color: #0d6efd;
+}
+
+.btn-success {
+  color: #fff;
+  background-color: #198754;
+  border-color: #198754;
+  flex: 1;
+}
+
+.btn-success:hover {
+  background-color: #157347;
+}

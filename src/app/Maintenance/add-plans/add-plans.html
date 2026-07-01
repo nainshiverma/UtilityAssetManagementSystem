@@ -1,62 +1,28 @@
-<!-- <div class="form-container">
-  <h2>Add Maintenance Plan</h2> 
 
+<form class="form-container" #planForm="ngForm" (ngSubmit)="Addplan()">
+  <h2>Add Maintenance Plan</h2>
+ 
   <label>Select Asset ID</label>
-  <select [(ngModel)]="p.assetID" name="assetID" required>
-    <option [value]="undefined" disabled selected>-- Select Asset ID --</option>
+  <select [(ngModel)]="p.assetID" name="assetID" required (change)="onAssetIdChange()">
+    <option value="" disabled selected>-- Select Asset ID --</option>
     @for(asset of assetList; track asset.assetID) {
       <option [value]="asset.assetID">AS-{{ asset.assetID | number:'2.0-0' }}</option>
     }
   </select>
-
-  <label>Select Asset Type</label>
-  <select [(ngModel)]="p.type" name="type" required>
-    <option [value]="undefined" disabled selected>-- Select Asset Type --</option>
-    @for(asset of assetList; track asset.assetID) {
-      <option [value]="asset.type">{{ asset.type }}</option>
-    }
-  </select>
-
+ 
+  <label>Asset Type</label>
+  <input type="text" [(ngModel)]="p.type" name="type" readonly placeholder="Auto-filled from ID" />
+ 
+  <label>Asset Name</label>
+  <input type="text" [(ngModel)]="p.name" name="name" readonly placeholder="Auto-filled from ID" />
+ 
   <label>Select Frequency</label>
   <select [(ngModel)]="p.frequency" name="frequency" required>
-    <option [value]="undefined" disabled selected>-- Select Frequency --</option>
+    <option value="" disabled selected>-- Select Frequency --</option>
     @for(freq of frequencies; track freq) {
       <option [value]="freq">{{ freq }}</option>
     }
   </select>
-  
-  <button (click)="Addplan()">Submit</button>
-</div> -->
-
-
-
-
-<div class="form-container">
-  <h2>Add Maintenance Plan</h2> 
-
-  <label>Select Asset ID</label>
-  <select [(ngModel)]="p.assetID" name="assetID" required>
-    <option [value]="undefined" disabled selected>-- Select Asset ID --</option>
-    @for(asset of assetList; track asset.assetID) {
-      <option [value]="asset.assetID">AS-{{ asset.assetID | number:'2.0-0' }}</option>
-    }
-  </select>
-
-  <label>Select Asset Type</label>
-  <select [(ngModel)]="p.type" name="type" required>
-    <option [value]="undefined" disabled selected>-- Select Asset Type --</option>
-    @for(type of uniqueAssetTypes; track type) {
-      <option [value]="type">{{ type }}</option>
-    }
-  </select>
-
-  <label>Select Frequency</label>
-  <select [(ngModel)]="p.frequency" name="frequency" required>
-    <option [value]="undefined" disabled selected>-- Select Frequency --</option>
-    @for(freq of frequencies; track freq) {
-      <option [value]="freq">{{ freq }}</option>
-    }
-  </select>
-  
-  <button (click)="Addplan()">Submit</button>
-</div>
+ 
+  <button type="submit" [disabled]="!planForm.valid">Submit</button>
+</form>

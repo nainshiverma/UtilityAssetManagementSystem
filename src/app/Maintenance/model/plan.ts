@@ -6,5 +6,5 @@ export class Plan {
     type?: string;
     frequency?: string;
     name?: string;
-    tasks?: Task[]; // Added to match your new backend JSON payload!
+    tasks?: Task[]; 
 }

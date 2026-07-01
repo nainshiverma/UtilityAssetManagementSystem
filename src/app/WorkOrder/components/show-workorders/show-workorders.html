@@ -1,9 +1,7 @@
-
 <div class="page-container">
-  
   <div class="header-panel">
     <h2>Work Orders Dashboard</h2>
-    <button class="btn-primary" (click)="openAssetSelectionModal()">
+    <button *ngIf="userRole === 'Admin'" class="btn-primary" (click)="openAssetSelectionModal()">
       ⚡ Generate Work Order
     </button>
   </div>
@@ -32,7 +30,7 @@
           <th>ASSET ID</th>
           <th>SCHEDULED DATE</th>
           <th>STATUS</th>
-          <th>ASSIGNED_TECHNICIAN</th>
+          <th>ASSIGNED TECHNICIAN</th>
           <th>ACTIONS</th>
         </tr>
       </thead>
@@ -45,7 +43,12 @@
             <td (click)="openDetailsModal(s)">{{ s.scheduledDate | date }}</td>
             
             <td>
-              <app-update-status [currentStatus]="s.status" (statusChange)="onInlineStatusChange(s.workOrderID!, $event)"></app-update-status>
+              <ng-container *ngIf="userRole === 'Admin' || userRole === 'Technician'; else viewOnlyStatus">
+                <app-update-status [currentStatus]="s.status" (statusChange)="onInlineStatusChange(s.workOrderID!, $event)"></app-update-status>
+              </ng-container>
+              <ng-template #viewOnlyStatus>
+                <span class="badge">{{ s.status }}</span>
+              </ng-template>
             </td>
 
             <td>
@@ -54,14 +57,29 @@
                   <span>👤 {{ s.technicianName || 'Tech ID: ' + s.technicianID }}</span>
                 </div>
               } @else {
-                <app-assign-technician [technicians]="techniciansList" (assign)="onInlineTechAssign(s.workOrderID!, $event)"></app-assign-technician>
+                 <ng-container *ngIf="userRole === 'Admin'; else unassignedText">
+                    <app-assign-technician [technicians]="techniciansList" (assign)="onInlineTechAssign(s.workOrderID!, $event)"></app-assign-technician>
+                 </ng-container>
+                 <ng-template #unassignedText>
+                    <span>Not Assigned</span>
+                 </ng-template>
               }
             </td>
 
             <td>
-              <div class="action-box">
+              <div class="action-box d-flex gap-2">
                 <button class="btn-view" (click)="openDetailsModal(s)">👁️ View</button>
+                
+                <button *ngIf="userRole === 'Technician'" class="btn btn-primary btn-sm" (click)="openWorkLogModal(s)">
+                  📝 Log Work
+                </button>
               </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="text-center" style="padding: 30px; font-weight: bold; color: #dc3545; background-color: #f8d7da; border-radius: 4px;">
+              No Work Assigned
             </td>
           </tr>
         }
@@ -72,15 +90,13 @@
   <app-generate-workorders 
     *ngIf="isAssetModalOpen" 
     [assets]="dynamicAssetsList" 
-    [chosenAssetID]="chosenAssetID"
-    (chosenAssetIDChange)="chosenAssetID = $event"
+    [(chosenAssetID)]="chosenAssetID"
     (close)="closeAssetSelectionModal()" 
     (generate)="executeWorkOrderGeneration()">
   </app-generate-workorders>
 
-  <div *ngIf="selectedOrder !== null" class="popup-backdrop" (click)="closeDetailsModal()">
+  <div *ngIf="selectedOrder" class="popup-backdrop" (click)="closeDetailsModal()">
     <div class="popup-card" (click)="$event.stopPropagation()">
-      
       <div class="popup-header">
         <div>
           <h3>WO-0{{ selectedOrder.workOrderID }} Details</h3>
@@ -112,7 +128,64 @@
         </div>
       </div>
 
+      <div class="popup-tech-section" style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px;">
+        <label>WORK LOGS</label>
+        
+        <div *ngIf="loadingLogs" style="font-size: 0.9em; color: #6c757d;">
+          Loading logs...
+        </div>
+        
+        <div *ngIf="!loadingLogs && selectedOrderLogs.length === 0" style="font-size: 0.9em; color: #6c757d;">
+          No work logs available for this order.
+        </div>
+        
+        <div *ngIf="!loadingLogs && selectedOrderLogs.length > 0">
+          <div *ngFor="let log of selectedOrderLogs" style="background-color: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 10px; border: 1px solid #dee2e6;">
+            <div style="display: flex; gap: 15px; margin-bottom: 5px;">
+              <p style="margin: 0; font-size: 0.85em;"><strong>Start:</strong> {{ log.startTime | date:'short' }}</p>
+              <p style="margin: 0; font-size: 0.85em;"><strong>End:</strong> {{ log.endTime | date:'short' }}</p>
+            </div>
+            <p style="margin: 5px 0 0 0; font-size: 0.9em; color: #333;"><strong>Notes:</strong> {{ log.notes }}</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
+ <div *ngIf="isWorkLogModalOpen" class="popup-backdrop" (click)="closeWorkLogModal()">
+    <div class="popup-card" style="max-width: 450px; padding: 20px;" (click)="$event.stopPropagation()">
+      <div class="popup-header" style="margin-bottom: 20px;">
+        <h3>Add Work Log</h3>
+        <button class="btn-close" (click)="closeWorkLogModal()">&times;</button>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label style="font-weight: bold; margin-bottom: 5px; display: block;">Scheduled Date (Fixed)</label>
+        <input type="date" class="form-control" [value]="fixedScheduledDate" disabled style="background-color: #e9ecef; cursor: not-allowed; font-weight: bold;">
+      </div>
+      
+      <div class="row">
+        <div class="col-6 form-group mb-3">
+          <label style="font-weight: bold; margin-bottom: 5px; display: block;">Start Time</label>
+          <input type="time" class="form-control" [(ngModel)]="workLogData.startTime">
+        </div>
+        
+        <div class="col-6 form-group mb-3">
+          <label style="font-weight: bold; margin-bottom: 5px; display: block;">End Time</label>
+          <input type="time" class="form-control" [(ngModel)]="workLogData.endTime">
+        </div>
+      </div>
+      
+      <div class="form-group mb-3">
+        <label style="font-weight: bold; margin-bottom: 5px; display: block;">Notes</label>
+        <textarea class="form-control" [(ngModel)]="workLogData.notes" rows="3" placeholder="Describe the work done..."></textarea>
+      </div>
+      
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <button class="btn btn-secondary" (click)="closeWorkLogModal()">Cancel</button>
+        <button class="btn btn-primary" (click)="submitWorkLog()">Save Log</button>
+      </div>
+    </div>
+  </div>
 </div>

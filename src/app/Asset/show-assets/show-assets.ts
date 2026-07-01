@@ -14,11 +14,11 @@ export class ShowAssets implements OnInit{
   assetArray:Array<Asset> = [];
   constructor(private c:HttpClient,private cd: ChangeDetectorRef){}
   ngOnInit(){
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    this.c.get<Array<Asset>>("http://localhost:5084/api/Assets", { headers })
+    // const token = localStorage.getItem('token');
+    // const headers = new HttpHeaders({
+    //   'Authorization': `Bearer ${token}`
+    // });
+    this.c.get<Array<Asset>>("http://localhost:5084/api/Assets")
     .subscribe({
       next:(data)=>{console.log(data),this.assetArray = data;this.cd.detectChanges()},
       error:(err)=>{alert(JSON.stringify(err))}

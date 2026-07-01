@@ -1,14 +1,12 @@
-<div class="container">
-  <h2>Technicians</h2>
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary">Technicians</h2>
+    <button class="btn btn-success add-btn" (click)="showModal = true">
+      <i class="bi bi-plus-lg me-2"></i> Add Technician
+    </button>
+  </div>
 
-  <!-- Technician cards -->
   <app-show-technician></app-show-technician>
 
-  <!-- ✅ Only one button -->
-  <button class="btn btn-success float-end" (click)="showModal = true">
-    <i class="bi bi-plus-lg me-2"></i> Add Technician
-  </button>
-
-  <!-- ✅ Modal appears only when button clicked -->
   <app-add-technician *ngIf="showModal" (close)="showModal = false"></app-add-technician>
 </div>

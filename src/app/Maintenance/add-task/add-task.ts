@@ -1,38 +1,7 @@
-// import { Component } from '@angular/core';
-// import { Task } from '../model/task';
-// import { HttpClient } from '@angular/common/http';
-// import { FormsModule } from '@angular/forms';
-
-// @Component({
-//   selector: 'app-add-task',
-//   imports: [FormsModule],
-//   templateUrl: './add-task.html',
-//   styleUrl: './add-task.css',
-// })
-// export class AddTask {
-
-//   t:Task = new Task
-
-//   constructor(private client:HttpClient){
-
-//   }
-
-//   AddTask(){
-//     alert("you want to add the")
-//       this.client.post("http://localhost:5110/api/MaintenanceTasks", this.t)
-//       .subscribe(
-//         res => alert('Task added successfully'),
-//         err => console.log(err)
-//       );
-//     }
-//   }
-
-
-
 import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core'; 
 import { Task } from '../model/task';
-import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { Maintenanceservice } from '../services/maintenanceservice';
 
 @Component({
   selector: 'app-add-task',
@@ -48,7 +17,7 @@ export class AddTask implements OnInit, OnChanges {
   @Input() selectedPlanId!: number;
   @Output() taskAddedSuccessfully = new EventEmitter<void>();
 
-  constructor(private client: HttpClient) {}
+  constructor(private maintenanceservice:Maintenanceservice) {}
 
   ngOnInit() {
     this.assignPlanId();
@@ -67,7 +36,8 @@ export class AddTask implements OnInit, OnChanges {
   }
 
   AddTask() {
-    this.client.post("http://localhost:5110/api/MaintenanceTasks", this.t)
+   
+    this.maintenanceservice.createTask(this.t)
       .subscribe({
         next: (res) => {
           alert('Task added successfully');
